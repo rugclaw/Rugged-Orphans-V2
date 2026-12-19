@@ -9,7 +9,7 @@ function skyline(){
   box(x,y,1,1,'#ffecffad');
   if(i%11===0){box(x-1,y,3,1,'#fff');box(x,y-1,1,3,'#fff')}
  }
- const mobile=el.clientWidth<=740,r=Math.floor(mobile?w*.41:Math.min(w*.2,96)),cx=mobile?w/2:w/2+Math.min(w*.24,104),cy=mobile?h-12:h*.62;
+ const mobile=el.clientWidth<=740,r=Math.floor(mobile?Math.min(w*.49,73):Math.min(w*.2,96)),cx=mobile?w/2:w/2+Math.min(w*.24,104),cy=mobile?h-38:h*.62;
  const g=ctx.createLinearGradient(0,cy-r,0,cy+r);
  g.addColorStop(0,'#ffef78');g.addColorStop(.46,'#ff8b61');g.addColorStop(.78,'#ff369c');
  for(let i=-r;i<r;i++){let d=Math.round(Math.sqrt(r*r-i*i));if(i<-r*.55||(i+r)%9>Math.floor((i+r)/r*4))box(cx-d,cy+i,d*2,1,g)}
