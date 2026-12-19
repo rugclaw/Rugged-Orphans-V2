@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rugged Orphans • The Arcade</title>
+<meta name="description" content="1,111 pixel orphans on ApeChain. Four free arcade games. One missing dev.">
+<meta name="theme-color" content="#100b25">
+<link rel="icon" href="IMG_5633.png"><link rel="preload" href="pixel.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:pixel;src:url(pixel.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--gold:#ffdf47;--mint:#68ffdf;--ink:#100b25;--pink:#ff64ae}
+body{margin:0;background:var(--ink);color:#fff;font:17px/1.5 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+button{border:none;background:none;padding:0}
+.wrap{width:min(1120px,90%);margin:auto}
+nav,footer,.row,.actions,.brand{display:flex;align-items:center;gap:26px}
+nav{height:78px;font-weight:700}
+.brand{font:12px/1.4 pixel;gap:10px;margin-right:auto}
+.brand img{width:44px;background:var(--gold);border:2px solid white}
+.brand span::first-line{color:var(--gold)}
+#music,.tag,.small,.play,.eyebrow,.btn,footer{font:10px/1.5 pixel}
+#music{color:var(--mint);padding:10px;border:2px solid #494263}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#1b1251,#8341b6 55%,#ff739e 86%);border-block:3px solid #4a2c83}
+#city,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.hero:after{content:'';background:linear-gradient(90deg,#130d32ef,#1e104799 36%,transparent 68%)}
+.hero .wrap{position:relative;padding:clamp(72px,7vw,100px) 0}
+#kid{position:absolute;bottom:0;right:-1%;width:min(46%,500px);filter:drop-shadow(7px 0 #280d48) drop-shadow(-5px 0 #fba2ee);image-rendering:pixelated}
+#kid img{width:100%;display:block}
+#kid:hover{transform:translateY(4px)}
+#quote{position:absolute;right:3%;bottom:74%;max-width:320px;background:white;color:#160f31;padding:16px;border:4px solid #100824;box-shadow:6px 6px #100824;font:bold 17px/1.3 monospace;transform:rotate(3deg)}
+.eyebrow{color:var(--mint);letter-spacing:1px}
+h1,h2,h3,p{margin:0}
+h1{font:clamp(40px,6.45vw,81px)/1.14 pixel;letter-spacing:-.06em;margin:24px 0;color:#fffbef;text-shadow:0 .075em #bba7fa,0 .15em #29144c, .06em .15em #29144c}
+h1 span{color:var(--gold);text-shadow:0 .075em #fa7c32,0 .15em #501851,.06em .15em #501851}
+.hero p{font-size:clamp(18px,2vw,24px);font-weight:bold;text-shadow:1px 2px #27124a}
+.actions{margin-top:30px;gap:16px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:12px;background:var(--gold);color:#170d2c;border:3px solid #0a061b;box-shadow:inset 0 -5px #ed902a,0 5px #0a061b;padding:18px 20px;min-height:56px}
+.btn:hover,.card:hover{transform:translateY(-4px);color:inherit}
+.btn:hover{background:#fff;color:#170d2c}
+.alt{background:#311d59;color:white;box-shadow:inset 0 -5px #544184,0 5px #0a061b}
+#arcade{padding:60px 0 70px}
+h2{font:clamp(20px,3vw,32px)/1.4 pixel;letter-spacing:-1px}
+.row{justify-content:space-between}
+.small{color:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.card{background:#21183e;border:2px solid #443561;box-shadow:0 6px #08051a;transition:.15s;position:relative}
+.card:hover{border-color:var(--c)}
+.art{height:164px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at bottom,var(--bg),#170f38);border-bottom:2px solid var(--c)}
+.art:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#130d331f 3px 4px)}
+.art svg{width:112px;filter:drop-shadow(0 6px #150930) drop-shadow(0 0 16px var(--bg));transition:.2s}
+.card:hover svg{transform:scale(1.12) rotate(-5deg)}
+.tag{position:absolute;top:10px;left:10px;color:var(--c)}
+.info{padding:18px 16px}
+.play{color:var(--c);display:block;margin-top:14px}
+h3{font-size:19px}
+#story{background:#21153e;border-block:2px solid #48316b}
+#story .wrap{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:7%;padding-block:52px}
+.poster{background:linear-gradient(90deg,#210d4b44,#210d4b33),url(IMG_5676.jpeg) center 44%/cover;display:grid;place-items:center;border:4px solid #594183;height:360px;overflow:hidden}
+.poster img{height:300px;transform:rotate(-9deg);filter:drop-shadow(8px 10px 0 #110923cc)}
+#story h2{color:var(--gold);margin:18px 0}
+#story p{max-width:49ch;color:#e4dff4;font-size:18px}
+footer{padding-block:36px;flex-wrap:wrap;font-size:9px}
+footer button{font:inherit;color:var(--pink)}
+dialog{background:var(--ink);color:white;border:4px solid var(--gold);max-width:min(400px,90%);text-align:center;padding:32px}
+dialog::backdrop{background:#09031bd9}
+dialog p{margin:22px 0}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.actions{gap:10px}.btn{padding:15px 12px;font-size:9px}nav{gap:16px;font-size:15px}}
+@media(max-width:740px){
+nav{height:66px}.brand{font-size:10px}.brand img{width:36px}nav a:not(.brand){display:none}
+.hero .wrap{text-align:center;padding:36px 0 0}.hero:after{background:linear-gradient(#15093266,transparent 68%)}
+h1{font-size:min(12vw,64px);margin:18px auto 20px}.hero p{font-size:16px}
+.actions{justify-content:center;margin-top:20px}.btn{min-height:48px;font-size:clamp(7px,2.2vw,10px);padding:13px 10px}
+#kid{position:relative;display:block;width:min(68vw,300px);margin:26px auto 0;right:0}
+#quote{bottom:31%;right:5%;font-size:14px;max-width:220px}
+#arcade{padding:34px 0 40px}.eyebrow,.small{font-size:8px}.grid{gap:14px 10px;margin-top:20px}.art{height:120px}.art svg{width:78px}.tag{font-size:8px;top:5px;left:5px}.info{padding:12px 9px}h3{font-size:15px}.play{font-size:8px}
+#story .wrap{display:flex;flex-direction:column;gap:30px;padding:32px 0}.poster{height:240px;width:100%}.poster img{height:204px}
+footer{gap:16px;justify-content:center}footer .brand{width:100%;justify-content:center}}
+</style></head>
+<body id="top">
+<nav class="wrap"><a class="brand" href="#top"><img src="IMG_5633.png" alt=""><span>RUGGED<br>ORPHANS</span></a>
+<a href="#arcade">Arcade</a><a href="#story">Our story</a><a href="https://opensea.io/collection/rugged-orphans">OpenSea ↗</a>
+<button id="music" aria-pressed="false">♫ SOUND OFF</button></nav>
+<main><section class="hero"><canvas id="city" aria-hidden="true"></canvas>
+<div class="wrap"><div class="eyebrow">★ 1,111 PIXEL ORPHANS · APECHAIN</div>
+<h1>RUGGED<br><span>ORPHANS</span></h1>
+<p>The devs left. We kept the arcade.</p>
+<div class="actions"><a class="btn" href="#arcade">▶ PLAY GAMES</a><a class="btn alt" href="#story">MEET THE CREW ↓</a></div>
+<button id="kid" aria-label="Ask the orphan for advice"><img src="IMG_5633.png" width="1024" height="1024" style="height:auto" alt="Pixel orphan in a backwards cap and shades"></button>
+<div hidden id="quote" aria-live="polite"></div></div></section>
+<section class="wrap" id="arcade"><div class="row"><h2>The Arcade</h2><span class="small">● FREE PLAY</span></div>
+<div class="grid"></div></section>
+<section id="story"><div class="wrap"><div class="poster"><img loading="lazy" src="Pack.png" alt="Rugged Orphans collector pack in the original arcade"></div>
+<div><div class="eyebrow">01 / OUR STORY</div><h2>Left holding<br>the bag.</h2><p>Ever joined a project, gone to bed and woken up to a deleted Discord? Welcome home.</p><br>
+<p>Rugged Orphans is a free-mint collection of 1,111 characters on ApeChain, drawn pixel by pixel in LibreSprite. The arcade is open to everyone. No wallet needed.</p>
+<div class="actions"><a class="btn" href="https://opensea.io/collection/rugged-orphans">OPEN OPENSEA ↗</a><a class="btn alt" href="https://discord.gg/seBPAKKj5q">JOIN DISCORD ↗</a></div></div></div></section></main>
+<footer class="wrap"><a class="brand" href="#top"><img src="IMG_5633.png" alt="">RUGGED ORPHANS</a><button id="road">ROADMAP</button><a href="https://x.com/rugged_orphans">X ↗</a><a href="https://www.ruggedorphans.xyz/">OG ARCADE ↗</a></footer>
+<dialog><h2>Roadmap</h2><p>🚽<br>Last seen in the arcade toilets.<br>Someone pulled the chain.</p><form method="dialog"><button class="btn">BACK TO REALITY</button></form></dialog>
+<script src="arcade.js"></script></body></html>
